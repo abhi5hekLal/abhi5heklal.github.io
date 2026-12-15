@@ -19,7 +19,6 @@ dialog::backdrop{background:#110e0bd1}
 #dismiss{position:absolute;right:4px;top:4px;padding:0;width:44px;height:44px;border:0;box-shadow:none;font:28px Georgia;background:transparent}
 .posthead{padding-right:42px}
 dialog h2{font:500 2.2rem/1.45 Caveat,cursive;letter-spacing:0;margin:0 0 6px}
-dialog a{font-size:1.1rem;text-decoration-color:var(--accent);text-underline-offset:6px;overflow-wrap:anywhere}
 dialog form button{rotate:2deg;background:#c5b0ea;color:#201c17;min-height:44px}
 
 .posthead,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -30,7 +29,6 @@ form:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min
 form label{min-width:0;font:500 1.45rem Caveat,cursive}
 input:not([hidden]),textarea{display:block;width:100%;color:inherit;background:transparent;border:0;border-bottom:1px solid;font:1.14rem/2 Georgia,serif;padding:0 4px;border-radius:0}
 textarea{resize:vertical;min-height:7em;background:repeating-linear-gradient(transparent 0 calc(2em - 1px),#729ca866 calc(2em - 1px) 2em)}
-.links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .actions span{font-size:.95rem}
 #thanks{font:500 2rem Caveat,cursive}
 #thanks span{display:inline-block;color:var(--accent)}
@@ -96,6 +94,5 @@ textarea{resize:vertical;min-height:7em;background:repeating-linear-gradient(tra
 <div class="wide actions"><span role="status"></span><button type="submit">Send message ↗</button></div>
 </form>
 <div id="thanks" hidden role="status"><span aria-hidden="true">✉</span> Thanks for reaching out!</div>
-<div class="links"><a href="https://github.com/abhi5hekLal">GitHub</a></div>
 </dialog>
 <script src="app.js?v=dialog1"></script></html>
