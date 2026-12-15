@@ -78,3 +78,21 @@ form.onsubmit=async event=>{
     send.disabled=false
   }
 }
+
+// Keep cards visible by default and animate only their first entrance.
+const touchMotion=matchMedia('(hover: none) and (prefers-reduced-motion: no-preference)')
+if(touchMotion.matches && 'IntersectionObserver' in window && Element.prototype.animate){
+  const entrances=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue
+      const card=entry.target
+      entrances.unobserve(card)
+      if(!touchMotion.matches || card.matches(':focus-within'))continue
+      card.animate([
+        {opacity:0,transform:'translateY(14px)'},
+        {opacity:1,transform:'translateY(0)'}
+      ],{duration:340,easing:'ease-out'})
+    }
+  })
+  document.querySelectorAll('#work article, #projects article').forEach(card=>entrances.observe(card))
+}
