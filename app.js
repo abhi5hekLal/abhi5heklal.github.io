@@ -1,10 +1,9 @@
-const root=document.documentElement,light=document.querySelector('#lights'),copyBtn=document.querySelector('#copy')
+const root=document.documentElement,light=document.querySelector('#lights')
 function theme(dark){root.classList.toggle('dark',dark);light.textContent=dark?'Lights on':'Lights off'}
 theme((localStorage.theme|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark')
 light.onclick=()=>{theme(!root.classList.contains('dark'));localStorage.theme=root.classList.contains('dark')?'dark':'light'}
 function clock(){document.querySelector('time').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'})}
 clock();setInterval(clock,1000)
-copyBtn.onclick=async()=>{const a=document.querySelector('footer a');try{await navigator.clipboard.writeText(a.textContent);copyBtn.textContent='Copied!'}catch{getSelection().selectAllChildren(a);copyBtn.textContent='Email selected'}setTimeout(()=>copyBtn.textContent='Copy email',2000)}
 const ctx=document.querySelector('canvas').getContext('2d')
 function r(x,y,w,h,c){ctx.fillStyle='#'+c;ctx.fillRect(x,y,w,h)}
 const ink='192034',cream='ffe4ac',shade='b17b63',teal='65f7c5'
@@ -22,3 +21,14 @@ for(let i=0;i<4;i++)r(59+2*i,61,1,13,ink)
 r(11,86,48,8,ink);r(12,86,45,6,cream)
 for(let i=0;i<10;i++)r(14+i*4,87,3,2,shade)
 r(76,70,15,14,ink);r(78,72,11,11,'ee7648');r(90,73,5,8,ink);r(91,75,2,4,shade);r(80,64,1,4,cream);r(84,61,1,5,cream)
+
+const stamp=document.querySelector('.postage canvas')
+stamp.getContext('2d').drawImage(ctx.canvas,0,0)
+const form=document.querySelector('#contact form')
+const message=form.elements.message
+message.oninput=()=>message.setCustomValidity(message.value.trim()?'':'Please enter a message.')
+if(new URLSearchParams(location.search).get('sent')==='1'){
+  form.hidden=true
+  document.querySelector('#thanks').hidden=false
+  history.replaceState(null,'',location.pathname+'#contact')
+}

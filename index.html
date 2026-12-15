@@ -8,14 +8,28 @@ section,footer{width:min(900px,88%);margin:auto;padding:75px 0}h2{font-size:clam
 .source{display:inline-block;color:inherit;margin-top:1rem;font-size:1.1rem}.source:hover,.source:focus-visible{text-decoration-thickness:3px}
 footer:before{content:'';position:absolute;top:-12px;left:43%;width:105px;height:26px;background:#edbe6aa8;rotate:-4deg}
 footer h2{font:500 2.2rem/1.45 Caveat,cursive;letter-spacing:0;margin:0 0 6px}
-footer a{font-size:clamp(1rem,4.6vw,1.75rem);text-decoration-color:var(--accent);text-underline-offset:6px;overflow-wrap:anywhere}
+footer a{font-size:1.1rem;text-decoration-color:var(--accent);text-underline-offset:6px;overflow-wrap:anywhere}
 footer button{rotate:2deg;background:#c5b0ea;color:#201c17;min-height:44px}
-footer svg{vertical-align:middle;color:var(--accent);margin-left:8px;rotate:-9deg}
+footer{display:grid;grid-template-columns:minmax(0,1fr);background:var(--card)}
+.posthead,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.posthead{flex-wrap:nowrap;font-size:1.15rem}
+.postage{background:#fff8e7;color:#201c17;padding:5px;width:82px;flex:none;text-align:center;font:11px monospace;outline:2px dashed;rotate:7deg}
+form:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.wide{grid-column:1/-1}
+form label{min-width:0;font:500 1.45rem Caveat,cursive}
+input:not([hidden]),textarea{display:block;width:100%;color:inherit;background:transparent;border:0;border-bottom:1px solid;font:1.14rem/2 Georgia,serif;padding:0 4px;border-radius:0}
+textarea{resize:vertical;min-height:7em;background:repeating-linear-gradient(transparent 0 calc(2em - 1px),#729ca866 calc(2em - 1px) 2em)}
+.links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.actions span{font-size:.95rem}
+#thanks{font:500 2rem Caveat,cursive}
+#thanks span{display:inline-block;color:var(--accent)}
 @media(max-width:650px){footer{margin-top:20px;margin-bottom:46px}footer h2{font-size:1.8rem}}
 @media(max-width:950px){.note{font-size:1.3rem;width:135px}.photo{width:14vw;top:14%}.mint{bottom:12%}.intro{max-width:65vw}header{top:4%}}
 @media(max-width:650px){header,header button{font-size:.72rem;letter-spacing:.04em}.stamp,header button{padding:6px}.right{gap:8px}.stamp span{display:none}.photo{width:112px;padding:6px;left:7%;top:12%}.photo:before{height:15px}.note{font-size:1.12rem}.pink,.mint{width:115px;padding:8px}.pink{right:7%}.mint{bottom:8%}h1{font-size:12.5vw;max-width:92vw;line-height:.94;transform:none}.line{width:55%}.intro{font-size:1.3rem;max-width:85vw;margin:18px auto}nav{gap:10px;font-size:1.2rem}.star{font-size:2rem}.center{margin-top:8vh}.hero{min-height:745px}small{letter-spacing:.04em}section{padding:45px 0}}
 @media(min-width:651px) and (max-width:950px){.photo{padding:6px;font-size:1rem}.hero{min-height:775px}}@media(max-width:360px){nav{font-size:1rem;gap:7px}.right{gap:4px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){
+  #thanks:not([hidden]) span{animation:deliver 540ms ease-out}
+  @keyframes deliver{from{opacity:0;transform:translate(-15px,12px) rotate(-20deg)}60%{transform:translateY(-5px) rotate(8deg)}}
   @keyframes place-note{from{transform:translateY(-10px) rotate(-3deg);opacity:0}}
   @keyframes underline{from{transform:scaleX(0)}}
   .line{transform-origin:left;animation:underline 420ms ease-out 80ms backwards}
@@ -25,6 +39,8 @@ footer svg{vertical-align:middle;color:var(--accent);margin-left:8px;rotate:-9de
   details[open] > p{animation:unfold 160ms ease-out}
   @keyframes unfold{from{opacity:0;transform:translateY(-4px)}}
   @media (hover:hover) and (pointer:fine){
+    article{transition:transform 180ms ease-out}
+    article:hover,article:focus-within{transform:translateY(-4px)}
     .note,nav a,.source{transition:transform 180ms ease-out}
     .note:hover{transform:translateY(-4px) rotate(calc(-.5 * var(--r)))}
     nav a:hover,.source:hover{transform:translateY(-2px)}
@@ -44,7 +60,21 @@ footer svg{vertical-align:middle;color:var(--accent);margin-left:8px;rotate:-9de
 <section id="projects"><div class="kicker">on my workbench,</div><h2>projects</h2>
 <article><small>ESP32-S3 · Wi-Fi CSI · C</small><h3>Wi-Fi motion detector</h3><p>I used an ESP32-S3 and my router to sense movement in a room. Walk across the Wi-Fi signal path and you can watch the motion score change on a live dashboard.</p><details><summary>What the radio picks up</summary><p>The board measures how the Wi-Fi signal changes across individual frequencies using channel state information (CSI). A swinging door or a fan can trigger it too. I built a replay tool so I could tune the detector against the same recording each time.</p></details><a class="source" href="https://github.com/abhi5hekLal/esp32-wifi-motion-detector" aria-label="View Wi-Fi motion detector on GitHub">View on GitHub ↗</a></article>
 <article><small>ESP32-S3 · CTAP2 · WebAuthn</small><h3>USB security key</h3><p>I turned an ESP32-S3 into an experimental FIDO2 security key to see what happens between clicking “Sign in” in a browser and pressing the button on the key.</p><details><summary>How a sign-in works</summary><p>The browser combines the site’s challenge with the page origin and other details, then sends a hash over USB. After I confirm with the board’s BOOT button, the key signs the authenticator data and that hash and sends the signature back for verification. I also built a local web page to list, rename and delete test passkeys after PIN verification.</p></details><a class="source" href="https://github.com/abhi5hekLal/esp32-fido-key" aria-label="View USB security key on GitHub">View on GitHub ↗</a></article>
-<article><small>ESP32-S3 · ESP-IDF · C</small><h3>Over-the-air firmware updates</h3><p>I built a Wi-Fi updater that lets me test new firmware without plugging the board back into my laptop. A red LED turns green when the new build boots.</p><details><summary>How the update works</summary><p>The board downloads a binary from a local HTTP server into the inactive flash partition. Once ESP-IDF validates the image, the updater selects that partition for the next boot and restarts the board. I verified the switch from v1.0.0 to v1.1.0 using the boot logs and the LED.</p></details></article>
+<article><small>ESP32-S3 · ESP-IDF · C</small><h3>Over-the-air firmware updates</h3><p>I built a Wi-Fi updater that lets me test new firmware without plugging the board back into my laptop. A red LED turns green when the new build boots.</p><details><summary>How the update works</summary><p>The board downloads a binary from a local HTTP server into the inactive flash partition. Once ESP-IDF validates the image, the updater selects that partition for the next boot and restarts the board. I verified the switch from v1.0.0 to v1.1.0 using the boot logs and the LED.</p></details><a class="source" href="https://github.com/abhi5hekLal/esp32-ota-updater" aria-label="View OTA firmware updater on GitHub">View on GitHub ↗</a></article>
 </section>
-<footer id="contact"><div><h2>Drop me a line<svg aria-hidden="true" width="38" height="30" viewBox="0 0 38 30" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M2 4L35 3L36 26L3 25Z M2 4L19 18L35 3 M3 25L15 15 M36 26L23 15"/></svg></h2><a href="mailto:work.abhisheklal@gmail.com">work.abhisheklal@gmail.com</a></div><button id="copy" aria-live="polite">Copy email</button></footer></main>
-<script src="app.js"></script></html>
+<footer id="contact">
+<div class="posthead"><div><h2>Drop me a line</h2><span>What are you working on?</span></div>
+<div class="postage" aria-hidden="true"><canvas width="100" height="100"></canvas>INDIA ✦ AL</div></div>
+<form action="https://formsubmit.co/work.abhisheklal@gmail.com" method="post">
+<input type="hidden" name="_next" value="https://abhi5heklal.github.io/?sent=1#contact">
+<input type="hidden" name="_subject" value="New postcard from my portfolio">
+<input hidden name="_honey" tabindex="-1" autocomplete="off">
+<label>Your name<input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
+<label>Your email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label class="wide">Message<textarea name="message" rows="4" required maxlength="4000"></textarea></label>
+<div class="wide actions"><span>Sent via FormSubmit</span><button type="submit">Send message ↗</button></div>
+</form>
+<div id="thanks" hidden role="status"><span aria-hidden="true">✉</span> Thanks for reaching out!</div>
+<div class="links"><a href="mailto:work.abhisheklal@gmail.com">Email me directly</a> ✳ <a href="https://github.com/abhi5hekLal">GitHub</a></div>
+</footer></main>
+<script src="app.js?v=postcard"></script></html>
