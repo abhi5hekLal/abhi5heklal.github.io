@@ -25,10 +25,30 @@ r(76,70,15,14,ink);r(78,72,11,11,'ee7648');r(90,73,5,8,ink);r(91,75,2,4,shade);r
 const stamp=document.querySelector('.postage canvas')
 stamp.getContext('2d').drawImage(ctx.canvas,0,0)
 const form=document.querySelector('#contact form')
-const message=form.elements.message
+const message=form.elements['fi-text-message']
+const send=form.querySelector('button')
+const feedback=form.querySelector('[role=status]')
 message.oninput=()=>message.setCustomValidity(message.value.trim()?'':'Please enter a message.')
-if(new URLSearchParams(location.search).get('sent')==='1'){
-  form.hidden=true
-  document.querySelector('#thanks').hidden=false
-  history.replaceState(null,'',location.pathname+'#contact')
+form.onsubmit=async event=>{
+  event.preventDefault()
+  if(send.disabled)return
+  send.disabled=true
+  feedback.textContent='Sending…'
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),15000)
+  try{
+    const response=await fetch(form.action,{
+      method:'POST',headers:{Accept:'application/json'},
+      body:new FormData(form),signal:controller.signal
+    })
+    if(!response.ok || (await response.json()).success!==true)throw Error()
+    form.reset()
+    form.hidden=true
+    document.querySelector('#thanks').hidden=false
+  }catch{
+    feedback.textContent='Couldn’t confirm delivery. Your message is still here. Please try again later.'
+  }finally{
+    clearTimeout(timer)
+    send.disabled=false
+  }
 }
