@@ -24,6 +24,32 @@ r(76,70,15,14,ink);r(78,72,11,11,'ee7648');r(90,73,5,8,ink);r(91,75,2,4,shade);r
 
 const stamp=document.querySelector('.postage canvas')
 stamp.getContext('2d').drawImage(ctx.canvas,0,0)
+const postcard=document.querySelector('#contact')
+const launcher=document.querySelector('#write')
+const thanks=document.querySelector('#thanks')
+launcher.onclick=()=>postcard.showModal()
+document.querySelector('#dismiss').onclick=()=>postcard.close()
+postcard.onclick=event=>{
+  if(event.target!==postcard)return
+  const rect=postcard.getBoundingClientRect()
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)postcard.close()
+}
+postcard.onclose=()=>{
+  if(!thanks.hidden){
+    thanks.hidden=true
+    form.hidden=false
+    feedback.textContent=''
+  }
+  launcher.focus({preventScroll:true})
+}
+function openContactLink(){
+  if(location.hash==='#contact'){
+    if(!postcard.open)postcard.showModal()
+    history.replaceState(null,'',location.pathname+location.search)
+  }
+}
+window.addEventListener('hashchange',openContactLink)
+openContactLink()
 const form=document.querySelector('#contact form')
 const message=form.elements['fi-text-message']
 const send=form.querySelector('button')
@@ -44,7 +70,7 @@ form.onsubmit=async event=>{
     if(!response.ok || (await response.json()).success!==true)throw Error()
     form.reset()
     form.hidden=true
-    document.querySelector('#thanks').hidden=false
+    thanks.hidden=false
   }catch{
     feedback.textContent='Couldn’t confirm delivery. Your message is still here. Please try again later.'
   }finally{
