@@ -15,6 +15,21 @@ footer svg{vertical-align:middle;color:var(--accent);margin-left:8px;rotate:-9de
 @media(max-width:950px){.note{font-size:1.3rem;width:135px}.photo{width:14vw;top:14%}.mint{bottom:12%}.intro{max-width:65vw}header{top:4%}}
 @media(max-width:650px){header,header button{font-size:.72rem;letter-spacing:.04em}.stamp,header button{padding:6px}.right{gap:8px}.stamp span{display:none}.photo{width:112px;padding:6px;left:7%;top:12%}.photo:before{height:15px}.note{font-size:1.12rem}.pink,.mint{width:115px;padding:8px}.pink{right:7%}.mint{bottom:8%}h1{font-size:12.5vw;max-width:92vw;line-height:.94;transform:none}.line{width:55%}.intro{font-size:1.3rem;max-width:85vw;margin:18px auto}nav{gap:10px;font-size:1.2rem}.star{font-size:2rem}.center{margin-top:8vh}.hero{min-height:745px}small{letter-spacing:.04em}section{padding:45px 0}}
 @media(min-width:651px) and (max-width:950px){.photo{padding:6px;font-size:1rem}.hero{min-height:775px}}@media(max-width:360px){nav{font-size:1rem;gap:7px}.right{gap:4px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes place-note{from{transform:translateY(-10px) rotate(-3deg);opacity:0}}
+  @keyframes underline{from{transform:scaleX(0)}}
+  .line{transform-origin:left;animation:underline 420ms ease-out 80ms backwards}
+  .note{animation:place-note 360ms ease-out backwards}
+  .pink{animation-delay:90ms}
+  .mint{animation-delay:170ms}
+  details[open] > p{animation:unfold 160ms ease-out}
+  @keyframes unfold{from{opacity:0;transform:translateY(-4px)}}
+  @media (hover:hover) and (pointer:fine){
+    .note,nav a,.source{transition:transform 180ms ease-out}
+    .note:hover{transform:translateY(-4px) rotate(calc(-.5 * var(--r)))}
+    nav a:hover,.source:hover{transform:translateY(-2px)}
+  }
+}
 </style>
 <main><div class="hero"><header><div class="stamp">AL <span>· Firmware Engineer</span></div><div class="right"><div><b>●</b> India · <time></time></div><button id="lights">Lights off</button></div></header>
 <div class="note photo"><canvas width="100" height="100" aria-label="Pixel art of a vintage computer at sunset"></canvas>hello, world!</div>
